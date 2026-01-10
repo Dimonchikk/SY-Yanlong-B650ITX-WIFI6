@@ -1,0 +1,1 @@
+# SY-Yanlong-B650ITX-WIFI6
