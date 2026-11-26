@@ -1,186 +1,312 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Центр завантаження драйверів</title>
-    <style>
-        :root { --primary: #007bff; --bg: #f8f9fa; --text: #333; --border: #dee2e6; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .lang-box span { margin-left: 10px; cursor: pointer; font-weight: bold; font-size: 14px; padding: 5px 12px; border-radius: 4px; transition: 0.2s; border: 1px solid transparent; }
-        .active-lang { background: var(--primary) !important; color: white; }
-        .meta-info { font-size: 14px; line-height: 1.8; margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-        h2 { font-size: 16px; background: #f1f3f5; padding: 10px 15px; border-left: 4px solid var(--primary); margin-top: 35px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { text-align: left; font-size: 12px; color: #666; padding: 12px 15px; border-bottom: 2px solid var(--border); text-transform: uppercase; }
-        td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 14px; text-align: left; }
-        .btn-down { display: inline-block; background: var(--primary); color: white; text-decoration: none; padding: 7px 18px; border-radius: 4px; font-size: 11px; font-weight: bold; transition: 0.3s; }
-        .btn-down:hover { background: #0056b3; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY B650ITX WIFI6 — драйвери та BIOS</title>
+<meta name="description" content="Драйвери, BIOS та інструкції для материнської плати SOYO (梅捷) SY B650ITX WIFI6 в одному місці.">
+<meta name="theme-color" content="#0A6CFF">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
+  --accent:#0A6CFF; --accent-2:#5AC8FA; --ok:#30d158; --chip:#f0f0f3;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --r:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000; --card:#1c1c1e; --text:#f5f5f7; --muted:#98989d; --line:rgba(255,255,255,.1); --chip:#2c2c2e; --shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
+.brand img{width:28px;height:28px}
+.navlinks{display:flex;gap:18px;margin-left:auto;font-size:14px}
+.navlinks a{color:var(--muted)} .navlinks a:hover{color:var(--text)}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+@media (max-width:720px){.navlinks{display:none}.seg{margin-left:auto}}
+
+/* hero */
+.hero{text-align:center;padding:72px 0 40px}
+.hero img{width:112px;height:112px;filter:drop-shadow(0 12px 30px rgba(10,108,255,.35))}
+.hero h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.02em;margin:22px 0 8px;line-height:1.08}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:640px;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.pill b{color:var(--text);font-weight:600}
+
+/* sections */
+section{padding:36px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:28px;letter-spacing:-.01em;margin:0}
+.sh p{margin:4px 0 0;color:var(--muted)}
+.search{flex:0 1 300px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:15px;padding:10px 0;width:100%}
+
+/* bios */
+.bios{display:grid;gap:14px}
+.bcard{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.ver{font:700 22px ui-monospace,"SF Mono",Consolas,monospace;letter-spacing:-.02em}
+.bcard .t{font-weight:600}
+.bcard .s{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);margin-left:8px;vertical-align:2px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:640px){.bcard{grid-template-columns:1fr}.bcard .btn{justify-content:center}}
+
+/* drivers */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.dcard{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;color:var(--text);transition:transform .15s,border-color .15s}
+.dcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--chip)}
+.dcard h3{margin:4px 0 0;font-size:17px}
+.dcard .os{font-size:13px;color:var(--muted)}
+.dcard .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+.step{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto;align-self:flex-start;background:var(--chip);padding:2px 8px;border-radius:6px}
+.top{display:flex;align-items:flex-start}
+.empty{color:var(--muted);padding:20px;text-align:center;display:none}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.st b{display:block;margin-bottom:4px}
+.st span{color:var(--muted);font-size:14px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:10px 0 0}
+.warn{border-left:4px solid #ff9f0a}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <h1 id="txt-title">Завантаження драйверів</h1>
-        <div class="lang-box">
-            <span id="btn-en" onclick="changeLang('en')">EN</span>
-            <span id="btn-uk" onclick="changeLang('uk')">UA</span>
-            <span id="btn-ru" onclick="changeLang('ru')">RU</span>
-        </div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.svg" alt="">B650ITX WIFI6</a>
+    <div class="navlinks">
+      <a href="#bios" data-i="navBios">BIOS</a>
+      <a href="#drivers" data-i="navDrv">Драйвери</a>
+      <a href="#order" data-i="navOrder">Порядок</a>
+      <a href="#faq" data-i="navFaq">FAQ</a>
     </div>
-
-    <div class="meta-info">
-        <div><strong id="lbl-upd">Оновлено:</strong> 2025-12-06 15:14:48</div>
-        <div><strong id="lbl-lang">Мова ПЗ:</strong> <span id="val-lang">Українська</span></div>
-        <div><strong id="lbl-plat">Платформа:</strong> Win10/Win11/XP</div>
+    <div class="seg" role="group" aria-label="Language">
+      <button data-l="uk">УКР</button><button data-l="ru">РУС</button><button data-l="en">ENG</button>
     </div>
+  </div>
+</nav>
 
-    <h2 id="h-bios">Версії BIOS</h2>
-    <table>
-        <thead>
-            <tr>
-                <th id="th-b1">Версія</th><th id="th-b2">Дата</th><th id="th-b3">Опис</th><th id="th-b4">Файл</th><th id="th-b5">Скачати</th>
-            </tr>
-        </thead>
-        <tbody id="bios-list"></tbody>
-    </table>
+<header class="hero wrap">
+  <img src="assets/icon.svg" alt="">
+  <h1><span>SY B650ITX</span> WIFI6</h1>
+  <p data-i="tagline">Усі драйвери, BIOS та інструкції для материнської плати SOYO (梅捷) в одному місці. Без пошуку по китайських форумах.</p>
+  <div class="cta">
+    <a class="btn primary" id="cta-bios" target="_blank" rel="noopener">⬇ <span data-i="ctaBios">Останній BIOS</span></a>
+    <a class="btn ghost" href="#drivers" data-i="ctaDrv">Усі драйвери</a>
+  </div>
+  <div class="meta">
+    <div class="pill"><span data-i="mUpd">Оновлено</span>: <b>06.12.2025</b></div>
+    <div class="pill"><span data-i="mPlat">Платформа</span>: <b>AMD AM5 · B650</b></div>
+    <div class="pill">OS: <b>Windows 7 – 11</b></div>
+    <div class="pill"><span data-i="mForm">Формат</span>: <b>Mini-ITX</b></div>
+  </div>
+</header>
 
-    <h2 id="h-drv">Системні драйвери</h2>
-    <table>
-        <thead>
-            <tr>
-                <th id="th-d1">Тип</th><th id="th-d2">Опис / ОС</th><th id="th-d3">Скачати</th>
-            </tr>
-        </thead>
-        <tbody id="drv-list"></tbody>
-    </table>
+<main class="wrap">
+  <section id="bios">
+    <div class="sh"><div><h2 data-i="hBios">BIOS</h2><p data-i="pBios">Ставте найновішу версію, якщо немає причин інакше.</p></div></div>
+    <div class="bios" id="bios-list"></div>
+  </section>
 
-    <h2 id="h-man">Інструкції</h2>
-    <table>
-        <thead>
-            <tr>
-                <th id="th-m1">Версія</th><th id="th-m2">Опис</th><th id="th-m3">Скачати</th>
-            </tr>
-        </thead>
-        <tbody id="man-list"></tbody>
-    </table>
-</div>
+  <section id="drivers">
+    <div class="sh">
+      <div><h2 data-i="hDrv">Драйвери</h2><p data-i="pDrv">Цифра в кутку — рекомендований порядок встановлення.</p></div>
+      <label class="search">🔍<input id="q" type="search" data-ph="search" placeholder="Пошук: wifi, звук…"></label>
+    </div>
+    <div class="grid" id="drv-list"></div>
+    <div class="empty" id="empty" data-i="empty">Нічого не знайдено</div>
+  </section>
+
+  <section id="manual">
+    <div class="sh"><div><h2 data-i="hMan">Інструкція</h2></div></div>
+    <div class="bios"><div class="bcard">
+      <div class="ver">V4.0</div>
+      <div><div class="t" data-i="manT">Посібник до материнських плат серії AMD</div><div class="s">PDF</div></div>
+      <a class="btn ghost" id="man-link" target="_blank" rel="noopener">⬇ <span data-i="dl">Скачати</span></a>
+    </div></div>
+  </section>
+
+  <section id="order">
+    <div class="sh"><div><h2 data-i="hOrder">Як встановити</h2><p data-i="pOrder">Після чистої інсталяції Windows.</p></div></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section id="faq">
+    <div class="sh"><div><h2>FAQ</h2></div></div>
+    <div id="faq-list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i="foot">Неофіційне дзеркало. Файли зберігаються на MEGA. Усі торгові марки належать їхнім власникам.</span><br>
+    <a href="https://github.com/Dimonchikk/SY-Yanlong-B650ITX-WIFI6" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
 
 <script>
-    // ==========================================
-    // 1. ВСТАВ СВОЇ ПОСИЛАННЯ ТУТ (ТІЛЬКИ ОДИН РАЗ)
-    // ==========================================
-    const myLinks = {
-        bios1: "https://mega.nz/folder/bFs3HZiS#S9qydlxQ_nz0mLD4MpjGaA",
-        bios2: "https://mega.nz/folder/nU0WXDZa#xCP6JQ307jyPXESH2Dsopw",
-        chipset: "https://mega.nz/folder/HQdDhbyZ#f4cBXqkCZOlC7w02TpIw7g",
-        network: "https://mega.nz/folder/eBFiVCpA#9ZqocUx5k6YXpfswfgT8_A",
-        other: "https://mega.nz/folder/2ZVEXAJa#vRKkP0jV2V7P0eZsfupKQg",
-        vga: "https://mega.nz/folder/icNSHbQQ#Aa1utUnszbmZKe5dwrG8Vw",
-        audio: "https://mega.nz/folder/CMEzGYqQ#AVeKzQ9ZFuGJFyjiwl1Rcg",
-        argb: "https://mega.nz/folder/rAlEkQyT#KUKUwS6BplAZxRSTLN3lNw",
-        wifi: "https://mega.nz/folder/rY9wiYoL#I5RxdFcsbwEUYISLfY77UQ",
-        manual: "https://mega.nz/folder/WB9y0RRR#lYoa_wNYISUzquWuUVD2_A"
-    };
+const L = {
+  bios1:"https://mega.nz/folder/bFs3HZiS#S9qydlxQ_nz0mLD4MpjGaA",
+  bios2:"https://mega.nz/folder/nU0WXDZa#xCP6JQ307jyPXESH2Dsopw",
+  chipset:"https://mega.nz/folder/HQdDhbyZ#f4cBXqkCZOlC7w02TpIw7g",
+  network:"https://mega.nz/folder/eBFiVCpA#9ZqocUx5k6YXpfswfgT8_A",
+  other:"https://mega.nz/folder/2ZVEXAJa#vRKkP0jV2V7P0eZsfupKQg",
+  vga:"https://mega.nz/folder/icNSHbQQ#Aa1utUnszbmZKe5dwrG8Vw",
+  audio:"https://mega.nz/folder/CMEzGYqQ#AVeKzQ9ZFuGJFyjiwl1Rcg",
+  argb:"https://mega.nz/folder/rAlEkQyT#KUKUwS6BplAZxRSTLN3lNw",
+  wifi:"https://mega.nz/folder/rY9wiYoL#I5RxdFcsbwEUYISLfY77UQ",
+  manual:"https://mega.nz/folder/WB9y0RRR#lYoa_wNYISUzquWuUVD2_A"
+};
 
-    const langData = {
-        uk: {
-            title: "Завантаження драйверів", upd: "Оновлено:", lang: "Мова ПЗ:", plat: "Платформа:", vLang: "Українська",
-            hBios: "Версії BIOS", hDrv: "Системні драйвери", hMan: "Інструкції", btnTxt: "СКАЧАТИ",
-            b: ["Версія", "Дата", "Опис", "Файл", "Скачати"], d: ["Тип", "Опис / ОС", "Скачати"], m: ["Версія", "Опис документа", "Скачати"],
-            bios: [
-                ["V1.01", "2025-09-14", "Оптимізація UI сторінки", "SY-Eternal B650ITX WIFI6", myLinks.bios1],
-                ["V1.02", "2025-12-06", "Величезна оптимізація сумісності пам'яті", "梅捷SY-Eternal B650 ITX", myLinks.bios2]
-            ],
-            drvs: [
-                ["Чіпсет (Chipset)", "for Win10-WinX32-WinX64", myLinks.chipset],
-                ["Мережа (Network)", "for Win10-WinX32-WinX64", myLinks.network],
-                ["Інше (Other)", "for Win8-Win10-WinX32-WinX64", myLinks.other],
-                ["Відео (VGA)", "for Win10-WinX32-WinX64", myLinks.vga],
-                ["Звук (Audio)", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.audio],
-                ["Підсвітка (ARGB)", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.argb],
-                ["WIFI Драйвер", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.wifi]
-            ],
-            manual: ["V4.0", "Інструкція до материнських плат серії AMD", myLinks.manual]
-        },
-        en: {
-            title: "Driver Downloads", upd: "Updated:", lang: "Software Lang:", plat: "Platform:", vLang: "English",
-            hBios: "BIOS Versions", hDrv: "System Drivers", hMan: "Manuals", btnTxt: "DOWN",
-            b: ["Version", "Date", "Changelog", "File", "Download"], d: ["Type", "Description / OS", "Download"], m: ["Version", "Description", "Download"],
-            bios: [
-                ["V1.01", "2025-09-14", "UI Page optimization", "SY-Eternal B650ITX WIFI6", myLinks.bios1],
-                ["V1.02", "2025-12-06", "Memory compatibility optimization", "梅捷SY-Eternal B650 ITX", myLinks.bios2]
-            ],
-            drvs: [
-                ["Chipset", "for Win10-WinX32-WinX64", myLinks.chipset],
-                ["Network", "for Win10-WinX32-WinX64", myLinks.network],
-                ["Other", "for Win8-Win10-WinX32-WinX64", myLinks.other],
-                ["VGA", "for Win10-WinX32-WinX64", myLinks.vga],
-                ["Audio", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.audio],
-                ["ARGB Control", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.argb],
-                ["WIFI Driver", "for Win10-WinX32-WinX64", myLinks.wifi]
-            ],
-            manual: ["V4.0", "AMD Series Motherboard Manual", myLinks.manual]
-        },
-        ru: {
-            title: "Загрузка драйверов", upd: "Обновлено:", lang: "Язык ПО:", plat: "Платформа:", vLang: "Русский",
-            hBios: "Версии BIOS", hDrv: "Системные драйверы", hMan: "Инструкции", btnTxt: "СКАЧАТЬ",
-            b: ["Версия", "Дата", "Описание", "Файл", "Скачать"], d: ["Тип", "Описание / ОС", "Скачать"], m: ["Версия", "Описание", "Скачать"],
-            bios: [
-                ["V1.01", "2025-09-14", "Оптимизация UI страницы", "SY-Eternal B650ITX WIFI6", myLinks.bios1],
-                ["V1.02", "2025-12-06", "Огромная оптимизация совместимости памяти", "梅捷SY-Eternal B650 ITX", myLinks.bios2]
-            ],
-            drvs: [
-                ["Чипсет (Chipset)", "for Win10-WinX32-WinX64", myLinks.chipset],
-                ["Сеть (Network)", "for Win10-WinX32-WinX64", myLinks.network],
-                ["Другое (Other)", "for Win8-Win10-WinX32-WinX64", myLinks.other],
-                ["Видео (VGA)", "for Win10-WinX32-WinX64", myLinks.vga],
-                ["Звук (Audio)", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.audio],
-                ["Подсветка (ARGB)", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.argb],
-                ["WIFI Драйвер", "for Win7-Win8-Win10-WinX32-WinX64", myLinks.wifi]
-            ],
-            manual: ["V4.0", "Инструкция к материнским платам серии AMD", myLinks.manual]
-        }
-    };
+/* BIOS: newest first */
+const BIOS = [
+  {v:"V1.02", date:"2025-12-06", file:"梅捷SY-Eternal B650 ITX", url:L.bios2, latest:true,
+   d:{uk:"Значно покращена сумісність оперативної пам'яті",ru:"Значительно улучшена совместимость оперативной памяти",en:"Major memory compatibility improvements"}},
+  {v:"V1.01", date:"2025-09-14", file:"SY-Eternal B650ITX WIFI6", url:L.bios1,
+   d:{uk:"Оптимізація інтерфейсу BIOS",ru:"Оптимизация интерфейса BIOS",en:"BIOS UI optimization"}}
+];
 
-    function changeLang(lang) {
-        const d = langData[lang];
-        document.querySelectorAll('.lang-box span').forEach(s => s.classList.remove('active-lang'));
-        document.getElementById('btn-' + lang).classList.add('active-lang');
+/* Drivers in recommended install order */
+const DRV = [
+  {k:"chipset", ic:"🧩", url:L.chipset, os:"Win10 · x32/x64", n:{uk:"Чіпсет",ru:"Чипсет",en:"Chipset"}, kw:"chipset amd чіпсет чипсет"},
+  {k:"vga", ic:"🖥️", url:L.vga, os:"Win10 · x32/x64", n:{uk:"Відео (iGPU)",ru:"Видео (iGPU)",en:"Graphics (iGPU)"}, kw:"vga video graphics radeon відео видео"},
+  {k:"audio", ic:"🔊", url:L.audio, os:"Win7 – Win10 · x32/x64", n:{uk:"Звук",ru:"Звук",en:"Audio"}, kw:"audio sound realtek звук"},
+  {k:"network", ic:"🌐", url:L.network, os:"Win10 · x32/x64", n:{uk:"Мережа (LAN)",ru:"Сеть (LAN)",en:"Network (LAN)"}, kw:"network lan ethernet мережа сеть інтернет интернет"},
+  {k:"wifi", ic:"📶", url:L.wifi, os:"Win7 – Win10 · x32/x64", n:{uk:"Wi-Fi 6 / Bluetooth",ru:"Wi-Fi 6 / Bluetooth",en:"Wi-Fi 6 / Bluetooth"}, kw:"wifi wi-fi wireless bluetooth бездротова беспроводная"},
+  {k:"argb", ic:"🌈", url:L.argb, os:"Win7 – Win10 · x32/x64", n:{uk:"Підсвітка ARGB",ru:"Подсветка ARGB",en:"ARGB lighting"}, kw:"argb rgb led підсвітка подсветка"},
+  {k:"other", ic:"🧰", url:L.other, os:"Win8 – Win10 · x32/x64", n:{uk:"Інше",ru:"Другое",en:"Other"}, kw:"other інше другое utility утиліти"}
+];
 
-        document.getElementById('txt-title').innerText = d.title;
-        document.getElementById('lbl-upd').innerText = d.upd;
-        document.getElementById('lbl-lang').innerText = d.lang;
-        document.getElementById('lbl-plat').innerText = d.plat;
-        document.getElementById('val-lang').innerText = d.vLang;
-        document.getElementById('h-bios').innerText = d.hBios;
-        document.getElementById('h-drv').innerText = d.hDrv;
-        document.getElementById('h-man').innerText = d.hMan;
+const T = {
+  uk:{navBios:"BIOS",navDrv:"Драйвери",navOrder:"Порядок",navFaq:"FAQ",
+    tagline:"Усі драйвери, BIOS та інструкції для материнської плати SOYO (梅捷) в одному місці. Без пошуку по китайських форумах.",
+    ctaBios:"Останній BIOS",ctaDrv:"Усі драйвери",mUpd:"Оновлено",mPlat:"Платформа",mForm:"Формат",
+    hBios:"BIOS",pBios:"Ставте найновішу версію, якщо немає причин інакше.",latest:"нова",
+    hDrv:"Драйвери",pDrv:"Цифра в кутку — рекомендований порядок встановлення.",search:"Пошук: wifi, звук…",empty:"Нічого не знайдено",
+    hMan:"Інструкція",manT:"Посібник до материнських плат серії AMD",dl:"Скачати",open:"Відкрити",
+    hOrder:"Як встановити",pOrder:"Після чистої інсталяції Windows.",
+    steps:[["Чіпсет","Першим — він дає системі «розуміти» плату."],["Перезавантаження","Обов'язково після чіпсета."],["Відео, звук, мережа","У будь-якому порядку."],["Wi-Fi і ARGB","Наостанок, за потреби."]],
+    faq:[["Як оновити BIOS?","Розпакуйте файл на флешку FAT32, зайдіть у BIOS (Del під час старту) і скористайтесь вбудованою утилітою прошивки. Детальні кроки — в інструкції V4.0.",true],
+         ["Не працює оперативна пам'ять / не стартує на XMP/EXPO","Оновіть BIOS до V1.02 — у ній суттєво покращена сумісність пам'яті."],
+         ["MEGA просить застосунок або ліміт","Відкрийте посилання в браузері й натисніть «Download» → «Standard download». Ліміт безкоштовного трафіку скидається через кілька годин."],
+         ["Чи підходить для Windows 11?","Так. Драйвери для Win10 x64 працюють і на Windows 11."]],
+    warn:"Не вимикайте живлення під час прошивки BIOS.",
+    foot:"Неофіційне дзеркало. Файли зберігаються на MEGA. Усі торгові марки належать їхнім власникам."},
+  ru:{navBios:"BIOS",navDrv:"Драйверы",navOrder:"Порядок",navFaq:"FAQ",
+    tagline:"Все драйверы, BIOS и инструкции для материнской платы SOYO (梅捷) в одном месте. Без поиска по китайским форумам.",
+    ctaBios:"Последний BIOS",ctaDrv:"Все драйверы",mUpd:"Обновлено",mPlat:"Платформа",mForm:"Формат",
+    hBios:"BIOS",pBios:"Ставьте самую новую версию, если нет причин иначе.",latest:"новая",
+    hDrv:"Драйверы",pDrv:"Цифра в углу — рекомендуемый порядок установки.",search:"Поиск: wifi, звук…",empty:"Ничего не найдено",
+    hMan:"Инструкция",manT:"Руководство к материнским платам серии AMD",dl:"Скачать",open:"Открыть",
+    hOrder:"Как установить",pOrder:"После чистой установки Windows.",
+    steps:[["Чипсет","Первым — он даёт системе «понимать» плату."],["Перезагрузка","Обязательно после чипсета."],["Видео, звук, сеть","В любом порядке."],["Wi-Fi и ARGB","В конце, при необходимости."]],
+    faq:[["Как обновить BIOS?","Распакуйте файл на флешку FAT32, зайдите в BIOS (Del при старте) и используйте встроенную утилиту прошивки. Подробно — в инструкции V4.0.",true],
+         ["Не работает память / не стартует на XMP/EXPO","Обновите BIOS до V1.02 — в ней заметно улучшена совместимость памяти."],
+         ["MEGA просит приложение или лимит","Откройте ссылку в браузере и нажмите «Download» → «Standard download». Лимит бесплатного трафика сбрасывается через несколько часов."],
+         ["Подходит ли для Windows 11?","Да. Драйверы для Win10 x64 работают и на Windows 11."]],
+    warn:"Не выключайте питание во время прошивки BIOS.",
+    foot:"Неофициальное зеркало. Файлы хранятся на MEGA. Все торговые марки принадлежат их владельцам."},
+  en:{navBios:"BIOS",navDrv:"Drivers",navOrder:"Install order",navFaq:"FAQ",
+    tagline:"Every driver, BIOS and manual for the SOYO (梅捷) motherboard in one place. No digging through Chinese forums.",
+    ctaBios:"Latest BIOS",ctaDrv:"All drivers",mUpd:"Updated",mPlat:"Platform",mForm:"Form factor",
+    hBios:"BIOS",pBios:"Install the newest version unless you have a reason not to.",latest:"latest",
+    hDrv:"Drivers",pDrv:"The number in the corner is the recommended install order.",search:"Search: wifi, audio…",empty:"Nothing found",
+    hMan:"Manual",manT:"AMD series motherboard manual",dl:"Download",open:"Open",
+    hOrder:"How to install",pOrder:"After a clean Windows install.",
+    steps:[["Chipset","First — it lets Windows understand the board."],["Reboot","Always after the chipset driver."],["Graphics, audio, network","In any order."],["Wi-Fi and ARGB","Last, if you need them."]],
+    faq:[["How do I update the BIOS?","Extract the file to a FAT32 USB stick, enter BIOS (Del at boot) and use the built-in flash utility. Full steps are in manual V4.0.",true],
+         ["RAM not detected / won't boot with XMP/EXPO","Update BIOS to V1.02 — it greatly improves memory compatibility."],
+         ["MEGA asks for the app or hits a limit","Open the link in a browser and choose Download → Standard download. The free transfer quota resets after a few hours."],
+         ["Does it work on Windows 11?","Yes. The Win10 x64 drivers work on Windows 11 too."]],
+    warn:"Do not cut power while flashing the BIOS.",
+    foot:"Unofficial mirror. Files are hosted on MEGA. All trademarks belong to their owners."}
+};
 
-        for(let i=1; i<=5; i++) if(document.getElementById('th-b'+i)) document.getElementById('th-b'+i).innerText = d.b[i-1];
-        for(let i=1; i<=3; i++) if(document.getElementById('th-d'+i)) document.getElementById('th-d'+i).innerText = d.d[i-1];
-        for(let i=1; i<=3; i++) if(document.getElementById('th-m'+i)) document.getElementById('th-m'+i).innerText = d.m[i-1];
+let lang = "uk";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-        const biosList = document.getElementById('bios-list');
-        biosList.innerHTML = '';
-        d.bios.forEach(item => {
-            biosList.innerHTML += `<tr><td>${item[0]}</td><td>${item[1]}</td><td>${item[2]}</td><td>${item[3]}</td><td><a href="${item[4]}" class="btn-down" target="_blank">${d.btnTxt}</a></td></tr>`;
-        });
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { if (t[el.dataset.i]) el.textContent = t[el.dataset.i]; });
+  $("#q").placeholder = t.search;
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
 
-        const drvList = document.getElementById('drv-list');
-        drvList.innerHTML = '';
-        d.drvs.forEach(item => {
-            drvList.innerHTML += `<tr><td>${item[0]}</td><td>${item[1]}</td><td><a href="${item[2]}" class="btn-down" target="_blank">${d.btnTxt}</a></td></tr>`;
-        });
+  $("#cta-bios").href = BIOS[0].url;
+  $("#man-link").href = L.manual;
 
-        const manList = document.getElementById('man-list');
-        manList.innerHTML = `<tr><td>${d.manual[0]}</td><td>${d.manual[1]}</td><td><a href="${d.manual[2]}" class="btn-down" style="background:#6c757d" target="_blank">${d.btnTxt} PDF</a></td></tr>`;
-    }
+  $("#bios-list").innerHTML = BIOS.map(b => `
+    <div class="bcard">
+      <div class="ver">${b.v}</div>
+      <div><div class="t">${esc(b.d[lang])}${b.latest ? `<span class="tag">${t.latest}</span>` : ""}</div>
+      <div class="s">${b.date.split("-").reverse().join(".")} · ${esc(b.file)}</div></div>
+      <a class="btn ${b.latest ? "primary" : "ghost"}" href="${b.url}" target="_blank" rel="noopener">⬇ ${t.dl}</a>
+    </div>`).join("");
 
-    changeLang('uk');
+  $("#steps").innerHTML = t.steps.map(s => `<div class="st"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+
+  $("#faq-list").innerHTML = t.faq.map(f => `
+    <details class="${f[2] ? "warn" : ""}"><summary>${f[0]}</summary><p>${f[1]}${f[2] ? `<br><b>⚠ ${t.warn}</b>` : ""}</p></details>`).join("");
+
+  drawDrivers();
+}
+
+function drawDrivers(){
+  const t = T[lang], q = $("#q").value.trim().toLowerCase();
+  const list = DRV.map((d,i) => ({...d, i:i+1})).filter(d =>
+    !q || (d.kw + " " + Object.values(d.n).join(" ")).toLowerCase().includes(q));
+  $("#drv-list").innerHTML = list.map(d => `
+    <a class="dcard" href="${d.url}" target="_blank" rel="noopener">
+      <div class="top"><div class="ic">${d.ic}</div><span class="step">${d.i}</span></div>
+      <h3>${esc(d.n[lang])}</h3>
+      <div class="os">${d.os}</div>
+      <div class="go">${t.open} →</div>
+    </a>`).join("");
+  $("#empty").style.display = list.length ? "none" : "block";
+}
+
+function setLang(l){ lang = l; try{ localStorage.setItem("lang", l); }catch(e){} render(); }
+
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+$("#q").addEventListener("input", drawDrivers);
+
+try{
+  const saved = localStorage.getItem("lang");
+  const nav = (navigator.language || "").slice(0,2);
+  lang = saved || (nav === "ru" ? "ru" : nav === "uk" ? "uk" : nav ? "en" : "uk");
+  if (!T[lang]) lang = "uk";
+}catch(e){}
+render();
 </script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AC8FA"/>
+      <stop offset="1" stop-color="#0A6CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- board -->
+    <rect x="58" y="58" width="140" height="140" rx="20"/>
+    <!-- cpu socket -->
+    <rect x="96" y="90" width="52" height="52" rx="8"/>
+    <!-- traces -->
+    <path d="M78 168h100M78 182h60"/>
+    <!-- pins -->
+    <path d="M100 58V38M128 58V38M156 58V38M100 218v-20M128 218v-20M156 218v-20M58 100H38M58 128H38M218 100h-20M218 128h-20"/>
+  </g>
+  <path d="M110 116l10 10 18-20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
