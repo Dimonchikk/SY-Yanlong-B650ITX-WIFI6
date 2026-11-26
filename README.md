@@ -14,6 +14,7 @@
 ![Windows](https://img.shields.io/badge/Windows-7%20–%2011-0078D4?style=flat-square)
 ![Updated](https://img.shields.io/badge/оновлено-06.12.2025-2ea44f?style=flat-square)
 ![Languages](https://img.shields.io/badge/мови-УКР%20·%20РУС%20·%20ENG-f1c40f?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6e7681?style=flat-square)](LICENSE)
 
 ### [🌐 Відкрити сайт](https://dimonchikk.github.io/SY-Yanlong-B650ITX-WIFI6/) · [BIOS](#-bios) · [Драйвери](#-драйвери) · [Порядок встановлення](#-порядок-встановлення) · [FAQ](#-faq)
 
@@ -81,5 +82,5 @@
 ---
 
 <div align="center">
-<sub>Неофіційне дзеркало. Усі торгові марки належать їхнім власникам.</sub>
+<sub>Код сайту — під ліцензією <a href="LICENSE">MIT</a>. Драйвери та BIOS належать SOYO (梅捷) і під цю ліцензію не підпадають.<br>Неофіційне дзеркало. Усі торгові марки належать їхнім власникам.</sub>
 </div>
